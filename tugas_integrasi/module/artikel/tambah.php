@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $kategoriId = $values['kategori_id'] === '' ? null : (int)$values['kategori_id'];
         $db->execute('INSERT INTO artikel (kategori_id, judul, isi, status, tag) VALUES (?, ?, ?, ?, ?)', 'issss', [$kategoriId, $values['judul'], $values['isi'], $values['status'], $values['tag']]);
-        header('Location: /lab10_php_oop/tugas_integrasi/artikel/index');
+        header('Location: ' . BASE_URL . '/artikel/index');
         exit;
     }
 }

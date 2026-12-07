@@ -21,3 +21,15 @@ CREATE TABLE IF NOT EXISTS artikel (
 
 INSERT IGNORE INTO kategori (id, nama) VALUES
 (1, 'Teknologi'), (2, 'Pendidikan'), (3, 'Informasi');
+
+-- Praktikum 11: tabel pengguna untuk autentikasi
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user'
+);
+
+-- Menjadikan satu akun sebagai admin (setelah akun diregistrasi lewat form):
+-- UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';

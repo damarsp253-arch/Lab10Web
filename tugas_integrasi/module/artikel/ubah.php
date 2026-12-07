@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $kategoriId = $values['kategori_id'] === '' ? null : (int)$values['kategori_id'];
         $db->execute('UPDATE artikel SET kategori_id=?, judul=?, isi=?, status=?, tag=? WHERE id=?', 'issssi', [$kategoriId,$values['judul'],$values['isi'],$values['status'],$values['tag'],$id]);
-        header('Location: /lab10_php_oop/tugas_integrasi/artikel/index'); exit;
+        header('Location: ' . BASE_URL . '/artikel/index'); exit;
     }
 }
 $categoriesOptions = ['' => '-- Pilih kategori --'];

@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     else {
         try {
             $db->execute('UPDATE kategori SET nama=? WHERE id=?', 'si', [$nama,$id]);
-            header('Location: /lab10_php_oop/tugas_integrasi/kategori/index'); exit;
+            header('Location: ' . BASE_URL . '/kategori/index'); exit;
         } catch (Throwable $e) { $error = 'Kategori gagal diperbarui. Nama mungkin sudah digunakan.'; }
     }
 }

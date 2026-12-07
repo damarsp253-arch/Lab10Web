@@ -40,4 +40,30 @@ class Database
     {
         return $this->conn->insert_id;
     }
+
+    /* ===== Praktikum 11: autentikasi ===== */
+
+    public function findUserByEmail($email)
+    {
+        return $this->one(
+            'SELECT id, nama, email, password_hash, role FROM users WHERE email = ? LIMIT 1',
+            's',
+            [$email]
+        );
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = 'user'; // role dikunci di server; registrasi publik tidak bisa memilih role
+        return $this->execute(
+            'INSERT INTO users (nama, email, password_hash, role) VALUES (?, ?, ?, ?)',
+            'ssss',
+            [$nama, $email, $passwordHash, $role]
+        );
+    }
+
+    public function getAllUsers()
+    {
+        return $this->all('SELECT id, nama, email, role FROM users ORDER BY id ASC');
+    }
 }

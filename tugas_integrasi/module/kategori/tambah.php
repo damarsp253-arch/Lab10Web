@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     else {
         try {
             $db->execute('INSERT INTO kategori (nama) VALUES (?)', 's', [$nama]);
-            header('Location: /lab10_php_oop/tugas_integrasi/kategori/index'); exit;
+            header('Location: ' . BASE_URL . '/kategori/index'); exit;
         } catch (Throwable $e) { $error = 'Kategori gagal disimpan. Nama mungkin sudah digunakan.'; }
     }
 }

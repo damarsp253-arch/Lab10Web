@@ -22,14 +22,13 @@ CREATE TABLE IF NOT EXISTS artikel (
 INSERT IGNORE INTO kategori (id, nama) VALUES
 (1, 'Teknologi'), (2, 'Pendidikan'), (3, 'Informasi');
 
--- Praktikum 11: tabel pengguna untuk autentikasi
+
+-- Praktikum 12: tabel user untuk login (akun awal: admin / admin123)
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'user'
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
 );
 
--- Menjadikan satu akun sebagai admin (setelah akun diregistrasi lewat form):
--- UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';
+INSERT IGNORE INTO users (username, password_hash) VALUES
+('admin', '$2y$10$z212zJVkDbUQW37DE2md6uOiYiSsG7wllmqDDpWFliWpwXe1EIQ9e');

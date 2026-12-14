@@ -1,8 +1,5 @@
 <?php
-/**
- * Class Auth memusatkan pemeriksaan status login dan role.
- * Mengasumsikan session sudah dimulai oleh index.php.
- */
+/** Autentikasi berbasis session dan token CSRF. Panggil setelah session_start(). */
 class Auth
 {
     public static function check()
@@ -10,30 +7,34 @@ class Auth
         return isset($_SESSION['user']);
     }
 
-    public static function user()
+    public static function attempt(Database $db, $username, $password)
     {
-        return $_SESSION['user'] ?? null;
-    }
-
-    public static function isAdmin()
-    {
-        return (self::user()['role'] ?? '') === 'admin';
-    }
-
-    public static function requireLogin()
-    {
-        if (!self::check()) {
-            header('Location: ' . BASE_URL . '/auth/login');
-            exit;
+        $user = $db->one('SELECT id, username, password_hash FROM users WHERE username = ?', 's', [$username]);
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            return false;
         }
+        session_regenerate_id(true); // cegah session fixation
+        $_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username']];
+        unset($_SESSION['csrf']);
+        return true;
     }
 
-    public static function requireRole($role)
+    public static function logout()
     {
-        self::requireLogin();
-        if (($_SESSION['user']['role'] ?? '') !== $role) {
-            http_response_code(403);
-            exit('403 - Anda tidak memiliki hak akses.');
+        $_SESSION = [];
+        session_destroy();
+    }
+
+    public static function token()
+    {
+        if (empty($_SESSION['csrf'])) {
+            $_SESSION['csrf'] = bin2hex(random_bytes(32));
         }
+        return $_SESSION['csrf'];
+    }
+
+    public static function validToken($token)
+    {
+        return is_string($token) && !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
     }
 }

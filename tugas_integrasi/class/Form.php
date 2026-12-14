@@ -25,6 +25,7 @@ class Form
     public function display()
     {
         echo '<form method="post" action="' . $this->e($this->action) . '">';
+        echo '<input type="hidden" name="csrf" value="' . $this->e(Auth::token()) . '">';
         foreach ($this->fields as $field) {
             $name = $this->e($field['name']);
             $required = $field['required'] ? ' required' : '';
